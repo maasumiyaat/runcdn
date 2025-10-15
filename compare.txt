@@ -1,0 +1,24 @@
+============================ Go ============================
+tenbyte@192 runcdn % wrk -t8 -c1000 -d30s http://127.0.0.1:8181/vid.mp4  
+
+Running 30s test @ http://127.0.0.1:8181/vid.mp4
+  8 threads and 1000 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   118.35ms   86.94ms   1.43s    93.44%
+    Req/Sec    58.20     32.75   171.00     65.61%
+  13726 requests in 30.10s, 129.38GB read
+  Socket errors: connect 0, read 0, write 0, timeout 39
+Requests/sec:    455.98
+Transfer/sec:      4.30GB
+
+============================ Rust ============================
+tenbyte@192 minicdn % wrk -t8 -c1000 -d30s http://127.0.0.1:8180/vid.mp4 
+Running 30s test @ http://127.0.0.1:8180/vid.mp4
+  8 threads and 1000 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   750.38ms  338.44ms   1.99s    79.62%
+    Req/Sec     3.30      3.69    20.00     83.17%
+  335 requests in 30.09s, 52.31GB read
+  Socket errors: connect 0, read 45712, write 0, timeout 70
+Requests/sec:     11.13
+Transfer/sec:      1.74GB
