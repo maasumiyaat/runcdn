@@ -11,7 +11,6 @@ import (
 	"github.com/rs/cors"
 )
 
-// GzipResponseWriter wraps http.ResponseWriter to provide gzip compression
 type GzipResponseWriter struct {
 	http.ResponseWriter
 	Writer *gzip.Writer
@@ -21,7 +20,6 @@ func (gzw GzipResponseWriter) Write(b []byte) (int, error) {
 	return gzw.Writer.Write(b)
 }
 
-// gzipMiddleware automatically compresses responses if the client supports it.
 func gzipMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
@@ -39,7 +37,6 @@ func gzipMiddleware(next http.Handler) http.Handler {
 	})
 }
 
-// loggingMiddleware logs each HTTP request with timing info.
 func loggingMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
@@ -52,16 +49,13 @@ func main() {
 	addr := ":8181"
 	staticDir := "./static"
 
-	// Ensure the directory exists
 	if _, err := os.Stat(staticDir); os.IsNotExist(err) {
 		log.Fatalf("Static directory %s not found", staticDir)
 	}
 
-	// Serve static files
 	fileServer := http.FileServer(http.Dir(staticDir))
 	staticHandler := http.StripPrefix("/", fileServer)
 
-	// Wrap with middlewares
 	handler := loggingMiddleware(
 		gzipMiddleware(
 			cors.AllowAll().Handler(staticHandler),
